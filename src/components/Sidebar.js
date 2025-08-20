@@ -11,22 +11,25 @@ function Sidebar() {
       <Button
         variant="outline-secondary"
         size="sm"
-        className="toggle-btn"
+        className="toggle-btn mb-3"
         onClick={() => setCollapsed(!collapsed)}
       >
         {collapsed ? "»" : "«"}
       </Button>
-      <nav>
-        <Link to="/" className={location.pathname === "/" ? "active" : ""}>
-          Profile
-        </Link>
-        <Link
-          to="/articles"
-          className={location.pathname === "/articles" ? "active" : ""}
-        >
-          My Articles
-        </Link>
-      </nav>
+
+      {!collapsed && (
+        <nav>
+          <Link to="/" className={location.pathname === "/" ? "active" : ""}>
+            Profile
+          </Link>
+          <Link
+            to="/articles"
+            className={location.pathname === "/articles" ? "active" : ""}
+          >
+            My Articles
+          </Link>
+        </nav>
+      )}
     </div>
   );
 }

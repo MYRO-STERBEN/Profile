@@ -1,17 +1,19 @@
 import React, { useState } from "react";
 import { Table, Badge, Pagination, Card } from "react-bootstrap";
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 const articlesData = [
-  { id: 1, title: "React Basics", status: "published", date: "5 August,2024" },
-  { id: 2, title: "Advanced React", status: "draft", date: "15 August,2024" },
-  { id: 3, title: "React Router", status: "review", date: "7 September,2024" },
-  { id: 4, title: "React with Bootstrap", status: "published", date:"17 September,2024 " },
-  { id: 5, title: "Creating Website with React", status: "draft", date: "26 September,2024" },
-  { id: 6, title: "Context API", status: "published", date: "1 January,2025" },
-  { id: 7, title: "Algorithms", status: "review", date: "13 July,2025" },
-  { id: 8, title: "Digital Logic Design", status: "published", date: "12 February,2025" },
+  { id: 1, title: "React Basics", status: "published", date: "5 August, 2024" },
+  { id: 2, title: "Advanced React", status: "draft", date: "15 August, 2024" },
+  { id: 3, title: "React Router", status: "review", date: "7 September, 2024" },
+  { id: 4, title: "React with Bootstrap", status: "published", date: "17 September, 2024" },
+  { id: 5, title: "Creating Website with React", status: "draft", date: "26 September, 2024" },
+  { id: 6, title: "Context API", status: "published", date: "1 January, 2025" },
+  { id: 7, title: "Algorithms", status: "review", date: "13 July, 2025" },
+  { id: 8, title: "Digital Logic Design", status: "published", date: "12 February, 2025" },
 ];
 
+// Function to return colored pill badges
 const getStatusBadge = (status) => {
   switch (status) {
     case "published":
@@ -54,7 +56,7 @@ function MyArticles() {
               <tr key={article.id}>
                 <td>{article.id}</td>
                 <td>{article.title}</td>
-                <td>{getStatusBadge(article.status)}</td>
+                <td>{getStatusBadge(article.status)}</td> {/* Status displayed as a badge */}
                 <td>{article.date}</td>
               </tr>
             ))}
@@ -80,5 +82,6 @@ function MyArticles() {
   );
 }
 
-export default MyArticles
+export default MyArticles;
+
 
